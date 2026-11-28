@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b50">
+  <title>قرآن کی عربی سیکھیں</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="ornament">❀ ۞ ❀</div>
+    <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <h1>قرآن کی عربی سیکھیں</h1>
+    <p class="tagline">قرآن سمجھنے کا خوبصورت سفر</p>
+    <span class="pill">سبق نمبر 1 · ابتدائی گرامر</span>
+  </header>
+
+  <main class="container">
+    <section class="intro card">
+      <h2>🌸 خوش آمدید!</h2>
+      <p>اس ٹیسٹ میں ہر سوال کے لیے ایک جواب منتخب کریں۔ درست جواب منتخب کرنے پر اوپر ترقی کی پٹی آگے بڑھے گی۔ آخر میں اپنا نتیجہ دیکھیں۔</p>
+    </section>
+
+    <section class="quiz card" aria-live="polite">
+      <div class="quiz-top">
+        <span id="question-count">سوال 1 / 10</span>
+        <span id="score-live">درست جواب: 0</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="درست جوابات کی پیش رفت" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-caption" id="progress-caption">0٪ مکمل</p>
+
+      <h2 id="question">سوال یہاں ظاہر ہوگا</h2>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="next-btn" class="primary" disabled>اگلا سوال ←</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result hidden">
+      <div class="result-icon">🏆</div>
+      <h2>ماشاءاللہ! ٹیسٹ مکمل ہوگیا</h2>
+      <p class="final-score" id="final-score"></p>
+      <p id="result-message"></p>
+      <div id="answer-review" class="review"></div>
+      <button id="restart-btn" class="primary">دوبارہ ٹیسٹ دیں</button>
+    </section>
+
+    <footer>🤍 اللہ تعالیٰ ہمیں قرآن سیکھنے، سمجھنے اور اس پر عمل کرنے کی توفیق عطا فرمائے۔ آمین!</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
