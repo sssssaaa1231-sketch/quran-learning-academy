@@ -1,57 +1,26 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b50">
-  <title>قرآن کی عربی سیکھیں</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f32"><title>قرآن لرننگ اکیڈمی</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="ornament">❀ ۞ ❀</div>
-    <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-    <h1>قرآن کی عربی سیکھیں</h1>
-    <p class="tagline">قرآن سمجھنے کا خوبصورت سفر</p>
-    <span class="pill">سبق نمبر 1 · ابتدائی گرامر</span>
-  </header>
-
-  <main class="container">
-    <section class="intro card">
-      <h2>🌸 خوش آمدید!</h2>
-      <p>اس ٹیسٹ میں ہر سوال کے لیے ایک جواب منتخب کریں۔ درست جواب منتخب کرنے پر اوپر ترقی کی پٹی آگے بڑھے گی۔ آخر میں اپنا نتیجہ دیکھیں۔</p>
-    </section>
-
-    <section class="quiz card" aria-live="polite">
-      <div class="quiz-top">
-        <span id="question-count">سوال 1 / 10</span>
-        <span id="score-live">درست جواب: 0</span>
-      </div>
-      <div class="progress-track" role="progressbar" aria-label="درست جوابات کی پیش رفت" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-      <p class="progress-caption" id="progress-caption">0٪ مکمل</p>
-
-      <h2 id="question">سوال یہاں ظاہر ہوگا</h2>
-      <div id="options" class="options"></div>
-      <p id="feedback" class="feedback" aria-live="polite"></p>
-
-      <div class="actions">
-        <button id="next-btn" class="primary" disabled>اگلا سوال ←</button>
-      </div>
-    </section>
-
-    <section id="result" class="card result hidden">
-      <div class="result-icon">🏆</div>
-      <h2>ماشاءاللہ! ٹیسٹ مکمل ہوگیا</h2>
-      <p class="final-score" id="final-score"></p>
-      <p id="result-message"></p>
-      <div id="answer-review" class="review"></div>
-      <button id="restart-btn" class="primary">دوبارہ ٹیسٹ دیں</button>
-    </section>
-
-    <footer>🤍 اللہ تعالیٰ ہمیں قرآن سیکھنے، سمجھنے اور اس پر عمل کرنے کی توفیق عطا فرمائے۔ آمین!</footer>
-  </main>
-  <script src="script.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#"><span class="brandmark">۞</span><span><b>قرآن لرننگ اکیڈمی</b><small>QURAN LEARNING ACADEMY</small></span></a>
+<button class="menu" id="menu" aria-label="مینو">☰</button>
+<nav id="nav"><a href="#home">ہوم</a><a href="#courses">کورسز</a><a href="#lectures">لیکچرز</a><a href="#tests">ٹیسٹ</a><a href="#library">نوٹس لائبریری</a><a href="#about">ہمارے بارے میں</a></nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-pattern"></div><div class="hero-copy"><span class="eyebrow">علم • فہم • عمل</span><p class="bism">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><h1>قرآن کو سمجھنے کا<br><em>خوبصورت سفر</em></h1><p class="lead">قرآنی عربی، ترجمہ، بنیادی تجوید اور اسلامی علوم آسان اردو میں سیکھیں۔</p><div class="hero-actions"><a class="btn gold" href="#courses">کورسز دیکھیں</a><a class="btn outline" href="quiz.html">پہلا ٹیسٹ دیں ←</a></div></div><div class="hero-art"><div class="arch"><div class="arch-inner"><span>۞</span><strong>اقْرَأْ</strong><small>علم کی روشنی</small></div></div></div><div class="hero-foot">آن لائن سیکھیں • اپنی رفتار سے آگے بڑھیں</div></section>
+<section class="intro section" id="about"><div class="section-label">خوش آمدید</div><h2>سیکھیں، سمجھیں، عمل کریں</h2><p>یہ پلیٹ فارم قرآن کی عربی اور اسلامی علوم کو مرحلہ وار، آسان اور منظم انداز میں سیکھنے کے لیے بنایا جا رہا ہے۔ ہر سبق کے ساتھ مثالیں، مشقیں اور خود جانچنے کے لیے ٹیسٹ شامل کیے جائیں گے۔</p></section>
+<section class="section tinted" id="courses"><div class="section-head"><div><div class="section-label">تعلیمی پروگرام</div><h2>ہمارے کورسز</h2></div><span class="muted">بنیادی سطح سے آگے تک</span></div><div class="cards">
+<article class="course"><div class="ico">ع</div><h3>قرآنی عربی و گرامر</h3><p>اسم، فعل، حرف، نحو، صرف اور قرآنی آیات کی ترکیب۔</p><a href="#lessons">اسباق دیکھیں ←</a></article>
+<article class="course"><div class="ico">تر</div><h3>قرآن ترجمہ و فہم</h3><p>لفظ بہ لفظ معنی، آسان ترجمہ اور منتخب آیات کی وضاحت۔</p><a href="#lessons">اسباق دیکھیں ←</a></article>
+<article class="course"><div class="ico">تج</div><h3>تجوید کے بنیادی اصول</h3><p>مخارج، صفات اور تلاوت کے بنیادی قواعد۔</p><a href="#lessons">اسباق دیکھیں ←</a></article>
+<article class="course"><div class="ico">اس</div><h3>اسلامی علوم</h3><p>منتخب دینی موضوعات، بنیادی معلومات اور مطالعہ۔</p><a href="#lessons">مزید جانیں ←</a></article>
+</div></section>
+<section class="section" id="lessons"><div class="section-label">مرحلہ وار تعلیم</div><h2>تازہ ترین اسباق</h2><div class="lesson"><span class="num">01</span><div><b>بسم اللہ کی گرامر</b><p>حرفِ جر، مضاف، مضاف الیہ اور صفات کا تعارف</p></div><span class="tag">سبق دستیاب</span></div><div class="lesson"><span class="num">02</span><div><b>کلمے کی اقسام</b><p>اسم، فعل اور حرف کی پہچان</p></div><span class="tag soon">جلد آرہا ہے</span></div><div class="lesson"><span class="num">03</span><div><b>اعراب کا ابتدائی تعارف</b><p>رفع، نصب اور جر کی بنیادی سمجھ</p></div><span class="tag soon">جلد آرہا ہے</span></div></section>
+<section class="section feature" id="tests"><div><div class="section-label">اپنی تیاری جانچیں</div><h2>سبق کے بعد اپنا ٹیسٹ دیں</h2><p>ہر سوال کا جواب منتخب کریں، فوری فیڈبیک حاصل کریں اور آخر میں اپنا نتیجہ دیکھیں۔</p><a class="btn gold" href="quiz.html">سبق نمبر 1 کا ٹیسٹ شروع کریں</a></div><div class="feature-mark">؟</div></section>
+<section class="section tinted" id="lectures"><div class="section-label">ویڈیو کلاسز</div><h2>لیکچرز</h2><p class="muted">یہاں مرحلہ وار ویڈیو لیکچرز شامل کیے جائیں گے۔ ہر ویڈیو کے ساتھ متعلقہ سبق اور مشق بھی دستیاب ہوگی۔</p><div class="placeholder">▶ <span>ویڈیو لیکچرز جلد شامل کیے جائیں گے</span></div></section>
+<section class="section" id="library"><div class="section-label">مطالعے کا مواد</div><h2>نوٹس لائبریری</h2><div class="library"><span>▤</span><div><b>عربی گرامر کے نوٹس</b><p>قواعد، مثالیں اور خلاصے</p></div><span class="tag soon">جلد آرہا ہے</span></div><div class="library"><span>▤</span><div><b>قرآنی الفاظ کے معنی</b><p>منتخب الفاظ اور ان کے اردو معنی</p></div><span class="tag soon">جلد آرہا ہے</span></div></section>
+</main><footer><div class="brand"><span class="brandmark">۞</span><b>قرآن لرننگ اکیڈمی</b></div><p>قرآن سیکھنے، سمجھنے اور عمل کرنے کی کوشش۔</p><small>© Quran Learning Academy</small></footer>
+<script src="script.js"></script></body></html>
