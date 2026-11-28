@@ -1,1 +1,44 @@
-<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قرآن لرننگ اکیڈمی — اسباق</title><link rel="stylesheet" href="lesson.css"></head><body><header><div>۞ قرآن لرننگ اکیڈمی</div><h1 style="color:white">قرآنی عربی — ابتدائی کورس</h1><p>تمام 11 اسباق ایک جگہ، اپنی رفتار سے سیکھیں</p></header><main><h2>کورس کے اسباق</h2><div class="grid"><a class="card" href="lessons/lesson-01.html"><b>سبق 01</b><strong>کلمے کی تین اقسام</strong><span>اسم، فعل اور حرف</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-02.html"><b>سبق 02</b><strong>اسم کی پہچان</strong><span>اسم کیا ہے؟</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-03.html"><b>سبق 03</b><strong>فعل کی پہچان</strong><span>فعل اور اس کے زمانے</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-04.html"><b>سبق 04</b><strong>حرف کی پہچان</strong><span>حرف کا دوسرے الفاظ سے تعلق</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-05.html"><b>سبق 05</b><strong>حرفِ جر</strong><span>حروفِ جر اور ان کا اثر</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-06.html"><b>سبق 06</b><strong>مضاف اور مضاف الیہ</strong><span>دو اسموں کے درمیان نسبت</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-07.html"><b>سبق 07</b><strong>صفت اور موصوف</strong><span>اسم کی خوبی بیان کرنا</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-08.html"><b>سبق 08</b><strong>معرفہ اور نکرہ</strong><span>خاص اور غیر معین اسم</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-09.html"><b>سبق 09</b><strong>جملہ اسمیہ</strong><span>مبتدا اور خبر</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-10.html"><b>سبق 10</b><strong>جملہ فعلیہ</strong><span>فعل اور فاعل</span><small>سبق کھولیں ←</small></a><a class="card" href="lessons/lesson-11.html"><b>سبق 11</b><strong>بسم اللہ کی ترکیب</strong><span>سبق نمبر 1 کی عملی تطبیق</span><small>سبق کھولیں ←</small></a></div></main><footer>علم • فہم • عمل</footer></body></html>
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قرآن لرننگ اکیڈمی — روزانہ پرچے</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">۞ قرآن لرننگ اکیڈمی</div>
+  <h1>روزانہ عربی گرامر کے پرچے</h1>
+  <p>پرچہ منتخب کریں، سوالات حل کریں اور آخر میں اپنا نتیجہ دیکھیں۔</p>
+</header>
+<main id="app">
+  <section id="home">
+    <h2>دستیاب پرچے</h2>
+    <div id="paper-list" class="paper-list"></div>
+  </section>
+  <section id="test" hidden>
+    <button class="back" id="back">← تمام پرچوں پر واپس جائیں</button>
+    <div class="meta">
+      <strong id="paper-title"></strong>
+      <span id="counter"></span>
+    </div>
+    <div class="track"><div id="bar"></div></div>
+    <h2 id="question"></h2>
+    <div id="options" class="options"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="next" disabled>اگلا سوال</button>
+  </section>
+  <section id="result" hidden>
+    <h2>پرچہ مکمل ہوگیا!</h2>
+    <p class="result-score" id="final-score"></p>
+    <p id="result-message"></p>
+    <div id="review"></div>
+    <button id="home-again">تمام پرچوں پر واپس جائیں</button>
+  </section>
+</main>
+<footer>علم • فہم • عمل</footer>
+<script src="papers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
