@@ -1,56 +1,13 @@
-const $ = id => document.getElementById(id);
-let currentPaper = null, index = 0, score = 0, selected = [];
-function showHome(){
-  $("home").hidden=false; $("test").hidden=true; $("result").hidden=true;
-  $("paper-list").innerHTML="";
-  papers.forEach(p=>{
-    const a=document.createElement("a"); a.className="paper-card"; a.href="#paper-"+p.id;
-    const title=document.createElement("strong"); title.textContent=p.title;
-    const sub=document.createElement("span"); sub.textContent=(p.date||"")+" • "+p.questions.length+" سوالات";
-    a.append(title,sub); a.onclick=e=>{e.preventDefault();startPaper(p.id)}; $("paper-list").append(a);
-  });
-}
-function startPaper(id){
-  currentPaper=papers.find(p=>p.id===id); if(!currentPaper)return;
-  index=0;score=0;selected=[];
-  $("home").hidden=true;$("test").hidden=false;$("result").hidden=true;
-  $("paper-title").textContent=currentPaper.title;renderQuestion();
-}
-function renderQuestion(){
-  const q=currentPaper.questions[index];
-  $("counter").textContent=`سوال ${index+1} / ${currentPaper.questions.length}`;
-  $("question").textContent=q.q;$("options").innerHTML="";$("feedback").textContent="";
-  $("next").disabled=true;$("next").textContent=index===currentPaper.questions.length-1?"نتیجہ دیکھیں":"اگلا سوال";
-  q.options.forEach((v,i)=>{
-    const b=document.createElement("button");b.className="opt";
-    const mark=document.createElement("span");mark.textContent="ABCD"[i];b.append(mark,document.createTextNode(v));
-    b.onclick=()=>choose(i);$("options").append(b);
-  });
-  $("bar").style.width=(index/currentPaper.questions.length*100)+"%";
-}
-function choose(choice){
-  if(selected[index]!==undefined)return;
-  selected[index]=choice;const q=currentPaper.questions[index];
-  [...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===choice&&choice!==q.answer)b.classList.add("wrong")});
-  if(choice===q.answer){score++;$("feedback").textContent="✓ شاباش! درست جواب۔ "+(q.explanation||"")}
-  else $("feedback").textContent="درست جواب: "+q.options[q.answer]+"۔ "+(q.explanation||"");
-  $("next").disabled=false;$("bar").style.width=((index+1)/currentPaper.questions.length*100)+"%";
-}
-$("next").onclick=()=>{
-  if(index<currentPaper.questions.length-1){index++;renderQuestion()}
-  else showResult();
-};
-function showResult(){
-  $("test").hidden=true;$("result").hidden=false;
-  const total=currentPaper.questions.length;
-  $("final-score").textContent=`${score} / ${total}`;
-  $("result-message").textContent=`آپ کے ${total} میں سے ${score} جواب درست ہیں۔`;
-  $("review").innerHTML="";
-  currentPaper.questions.forEach((q,i)=>{
-    const p=document.createElement("p");
-    p.textContent=`${i+1}. ${selected[i]===q.answer?"✓ درست":"✗ درست جواب: "+q.options[q.answer]}`;
-    $("review").append(p);
-  });
-}
-$("back").onclick=showHome;$("home-again").onclick=showHome;
-showHome();
+const $=id=>document.getElementById(id);
+let paper=null,qi=0,score=0,answers=[],student={name:"",roll:""};
+function show(id){["home","identity","test","result"].forEach(x=>$(x).hidden=x!==id)}
+function renderHome(){show("home");$("paper-list").innerHTML="";papers.forEach(p=>{let b=document.createElement("button");b.className="paper-card";let s=document.createElement("strong");s.textContent=p.title;let d=document.createElement("span");d.textContent=(p.date||"")+" • "+p.questions.length+" سوالات";b.append(s,d);b.onclick=()=>{paper=p;$("identity-title").textContent=p.title;$("student-name").value="";$("student-roll").value="";show("identity")};$("paper-list").append(b)})}
+$("back-home").onclick=renderHome;
+$("start-test").onclick=()=>{let name=$("student-name").value.trim(),roll=$("student-roll").value.trim();if(!name||!roll){alert("براہِ کرم اپنا نام اور رول نمبر درج کریں۔");return}student={name,roll};qi=0;score=0;answers=[];$("paper-title").textContent=paper.title;show("test");renderQuestion()};
+function renderQuestion(){let q=paper.questions[qi];$("counter").textContent=`سوال ${qi+1} / ${paper.questions.length}`;$("bar").style.width=(qi/paper.questions.length*100)+"%";$("question").textContent=q.q;$("feedback").textContent="";$("options").innerHTML="";$("next").disabled=true;$("next").textContent=qi===paper.questions.length-1?"پرچہ جمع کروائیں":"اگلا سوال";q.options.forEach((v,i)=>{let b=document.createElement("button");b.className="opt";let sp=document.createElement("span");sp.textContent="ABCD"[i];b.append(sp,document.createTextNode(v));b.onclick=()=>choose(i);$("options").append(b)})}
+function choose(i){if(answers[qi]!==undefined)return;answers[qi]=i;let q=paper.questions[qi];[...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&i!==q.answer)b.classList.add("wrong")});if(i===q.answer){score++;$("feedback").textContent="✓ درست جواب! "+(q.explanation||"")}else $("feedback").textContent="درست جواب: "+q.options[q.answer]+"۔ "+(q.explanation||"");$("bar").style.width=((qi+1)/paper.questions.length*100*1)+"%";$("next").disabled=false}
+$("next").onclick=()=>{if(qi<paper.questions.length-1){qi++;renderQuestion()}else finish()};
+async function finish(){show("result");let total=paper.questions.length;$("final-score").textContent=`${score} / ${total}`;$("result-message").textContent=`${student.name}، آپ کے ${total} میں سے ${score} جواب درست ہیں۔`;$("review").innerHTML="";paper.questions.forEach((q,i)=>{let p=document.createElement("p");p.textContent=`${i+1}. ${answers[i]===q.answer?"✓ درست":"✗ درست جواب: "+q.options[q.answer]}`;$("review").append(p)});let status=$("save-status");if(!window.ACADEMY_CONFIG?.API_URL){status.textContent="نتیجہ اس وقت صرف اسی صفحے پر دکھایا گیا ہے۔ ایڈمن ریکارڈ کے لیے ایک مرتبہ Google Sheet کنکشن مکمل کرنا باقی ہے۔";return}status.textContent="نتیجہ محفوظ کیا جا رہا ہے…";try{let payload={action:"submit",name:student.name,roll:student.roll,paperId:paper.id,paperTitle:paper.title,score,total,answers:answers.map((a,i)=>({question:paper.questions[i].q,selected:paper.questions[i].options[a],correct:paper.questions[i].options[paper.questions[i].answer]}))};let r=await fetch(window.ACADEMY_CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});let data=await r.json();status.textContent=data.ok?"آپ کا نتیجہ اکیڈمی کے ریکارڈ میں محفوظ ہوگیا۔":"ریکارڈ محفوظ نہیں ہوسکا: "+(data.error||"دوبارہ کوشش کریں۔")}catch(e){status.textContent="کنکشن نہیں ہو سکا۔ انٹرنیٹ چیک کریں یا منتظم کو بتائیں۔"}}
+$("home-again").onclick=renderHome;
+$("load-results").onclick=async()=>{let pass=$("admin-password").value,status=$("admin-status"),out=$("admin-results");if(!pass){status.textContent="ایڈمن پاس ورڈ درج کریں۔";return}if(!window.ACADEMY_CONFIG?.API_URL){status.textContent="پہلے Google Apps Script کنکشن مکمل کریں۔";return}status.textContent="ریکارڈ لوڈ ہو رہا ہے…";out.innerHTML="";try{let r=await fetch(window.ACADEMY_CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"admin",password:pass})});let data=await r.json();if(!data.ok)throw Error(data.error||"رسائی نہیں ملی");if(!data.rows.length){status.textContent="ابھی کوئی پرچہ جمع نہیں ہوا۔";return}status.textContent=`کل ${data.rows.length} نتائج`;let t=document.createElement("table"),head=document.createElement("tr");["تاریخ","طالبہ","رول نمبر","پرچہ","نمبر"].forEach(x=>{let th=document.createElement("th");th.textContent=x;head.append(th)});t.append(head);data.rows.reverse().forEach(row=>{let tr=document.createElement("tr");row.forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});t.append(tr)});out.append(t)}catch(e){status.textContent="خرابی: "+e.message}};
+renderHome();

@@ -1,44 +1,17 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قرآن لرننگ اکیڈمی — روزانہ پرچے</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قرآن لرننگ اکیڈمی</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand">۞ قرآن لرننگ اکیڈمی</div>
-  <h1>روزانہ عربی گرامر کے پرچے</h1>
-  <p>پرچہ منتخب کریں، سوالات حل کریں اور آخر میں اپنا نتیجہ دیکھیں۔</p>
-</header>
-<main id="app">
-  <section id="home">
-    <h2>دستیاب پرچے</h2>
-    <div id="paper-list" class="paper-list"></div>
-  </section>
-  <section id="test" hidden>
-    <button class="back" id="back">← تمام پرچوں پر واپس جائیں</button>
-    <div class="meta">
-      <strong id="paper-title"></strong>
-      <span id="counter"></span>
-    </div>
-    <div class="track"><div id="bar"></div></div>
-    <h2 id="question"></h2>
-    <div id="options" class="options"></div>
-    <p id="feedback" aria-live="polite"></p>
-    <button id="next" disabled>اگلا سوال</button>
-  </section>
-  <section id="result" hidden>
-    <h2>پرچہ مکمل ہوگیا!</h2>
-    <p class="result-score" id="final-score"></p>
-    <p id="result-message"></p>
-    <div id="review"></div>
-    <button id="home-again">تمام پرچوں پر واپس جائیں</button>
-  </section>
-</main>
-<footer>علم • فہم • عمل</footer>
-<script src="papers.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<header><div class="brand">🌸 قرآن لرننگ اکیڈمی</div><h1>روزانہ عربی گرامر کے پرچے</h1><p>پرچہ حل کریں اور اپنا نتیجہ دیکھیں</p></header>
+<main>
+<section id="home"><h2>دستیاب پرچے</h2><div id="paper-list" class="paper-list"></div></section>
+<section id="identity" hidden><button class="linkbtn" id="back-home">← واپس</button><h2 id="identity-title"></h2><p>پرچہ شروع کرنے سے پہلے اپنی معلومات درج کریں۔</p><label>طالبہ کا نام<input id="student-name" maxlength="70" placeholder="اپنا پورا نام لکھیں"></label><label>رول نمبر / طالبہ نمبر<input id="student-roll" maxlength="30" placeholder="اپنا رول نمبر لکھیں"></label><button id="start-test">پرچہ شروع کریں</button><p class="hint">آپ کی معلومات اور نتیجہ اکیڈمی کے ریکارڈ میں محفوظ ہوں گے۔</p></section>
+<section id="test" hidden><div class="meta"><strong id="paper-title"></strong><span id="counter"></span></div><div class="track"><div id="bar"></div></div><h2 id="question"></h2><div id="options" class="options"></div><p id="feedback" aria-live="polite"></p><button id="next" disabled>اگلا سوال</button></section>
+<section id="result" hidden><h2>پرچہ مکمل ہوگیا!</h2><p class="result-score" id="final-score"></p><p id="result-message"></p><p id="save-status" class="hint"></p><div id="review"></div><button id="home-again">تمام پرچوں پر واپس جائیں</button></section>
+<section id="admin"><details><summary>اکیڈمی ایڈمن — نتائج دیکھیں</summary><p class="hint">صرف منتظم اپنا خفیہ پاس ورڈ درج کرے۔</p><label>ایڈمن پاس ورڈ<input id="admin-password" type="password" autocomplete="current-password"></label><button id="load-results">نتائج دیکھیں</button><p id="admin-status" aria-live="polite"></p><div id="admin-results"></div></details></section>
+</main><footer>علم • فہم • عمل</footer>
+<script src="config.js"></script><script src="papers.js"></script><script src="app.js"></script>
+</body></html>
